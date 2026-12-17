@@ -1,0 +1,37 @@
+# Local builds and Android configuration
+/build/
+/out/
+/.gradle/
+/.idea/
+local.properties
+*.iml
+*.class
+*.dex
+*.apk
+*.aab
+*.idsig
+*.zip
+__pycache__/
+*.pyc
+
+# Signing keys and local credentials
+.env
+.env.*
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.pem
+*.key
+keystore.properties
+
+# Recordings and partial captures
+*.part
+*.wav
+*.pcm
+*.mp3
+*.aac
+*.amr
+*.ogg
+*.m4a
+*.flac
