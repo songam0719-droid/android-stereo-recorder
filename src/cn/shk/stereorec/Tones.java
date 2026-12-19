@@ -7,7 +7,11 @@ import android.os.Build;
 final class Tones {
     static void play(){
         if(Build.VERSION.SDK_INT<29)return;
-        short[] pcm=Wave.testTones();
+        // Let the output mixer settle before the two known test signals.
+        // Silence is sent to the player only. Never rewrite the captured WAV.
+        short[] test=Wave.testTones();
+        short[] pcm=new short[48000+test.length];
+        System.arraycopy(test,0,pcm,48000,test.length);
         AudioAttributes attr=new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
             .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
             .setAllowedCapturePolicy(AudioAttributes.ALLOW_CAPTURE_BY_ALL).build();
@@ -18,7 +22,9 @@ final class Tones {
         try{
             if(track.write(pcm,0,pcm.length)!=pcm.length)throw new IllegalStateException("tone write");
             track.play();
-            android.os.SystemClock.sleep(2120);
+            long until=android.os.SystemClock.elapsedRealtime()+3200;
+            while(track.getPlaybackHeadPosition()<pcm.length/2&&android.os.SystemClock.elapsedRealtime()<until)
+                android.os.SystemClock.sleep(25);
         }finally{track.release();}
     }
 }

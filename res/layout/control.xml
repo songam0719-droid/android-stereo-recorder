@@ -1,0 +1,4 @@
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/toggle" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:gravity="center" android:background="@drawable/widget_bg" android:textSize="15sp"
+    android:padding="6dp" android:textStyle="bold" android:textColor="#B8F2DB" android:text="●  开始录音"/>

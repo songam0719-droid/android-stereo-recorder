@@ -23,10 +23,12 @@ __pycache__/
 *.keystore
 *.pem
 *.key
+*.dpapi
 keystore.properties
 
 # Recordings and partial captures
 *.part
+*.render
 *.wav
 *.pcm
 *.mp3

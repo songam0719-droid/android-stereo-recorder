@@ -1,23 +1,34 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="cn.shk.stereorec" android:versionCode="1" android:versionName="1.0">
-    <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="35"/>
+    package="cn.shk.stereorec.v2" android:versionCode="2" android:versionName="2.0">
+    <uses-sdk android:minSdkVersion="19" android:targetSdkVersion="35"/>
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-feature android:name="android.hardware.microphone" android:required="false"/>
-    <application android:theme="@style/Local" android:label="双声道录音"
+    <application android:theme="@style/Local" android:label="双声道录音 2"
         android:allowBackup="false" android:usesCleartextTraffic="false"
         android:icon="@drawable/ic_audio" android:allowAudioPlaybackCapture="true">
-        <activity android:name=".Main" android:exported="true" android:launchMode="singleTop"
-            android:configChanges="orientation|screenSize|keyboardHidden">
+        <activity android:name="cn.shk.stereorec.Main" android:exported="false"
+            android:launchMode="singleTop" android:configChanges="orientation|screenSize|keyboardHidden"/>
+        <activity android:name="cn.shk.stereorec.Launcher" android:exported="true"
+            android:theme="@android:style/Theme.NoDisplay">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <service android:name=".Recorder" android:exported="false"
+        <receiver android:name="cn.shk.stereorec.Widget" android:exported="false" android:label="一键录音">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/rec_widget"/>
+        </receiver>
+        <service android:name="cn.shk.stereorec.QuickTile" android:exported="true"
+            android:enabled="@bool/tiles" android:label="双声道录音" android:icon="@drawable/ic_rec"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE"/></intent-filter>
+        </service>
+        <service android:name="cn.shk.stereorec.Recorder" android:exported="false"
             android:foregroundServiceType="mediaProjection|microphone" android:stopWithTask="true"/>
     </application>
 </manifest>

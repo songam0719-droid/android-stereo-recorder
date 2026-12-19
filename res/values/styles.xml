@@ -1,9 +1,7 @@
 <resources>
-    <style name="Local" parent="android:style/Theme.Material.Light.NoActionBar">
+    <style name="Local" parent="android:style/Theme.Holo.Light.NoActionBar">
         <item name="android:fontFamily">sans</item>
-        <item name="android:windowBackground">#F2F5F4</item>
-        <item name="android:colorAccent">#006658</item>
-        <item name="android:statusBarColor">#0C332F</item>
-        <item name="android:navigationBarColor">#0C332F</item>
+        <item name="android:windowBackground">#F4F6F3</item>
     </style>
+    <bool name="tiles">false</bool>
 </resources>
